@@ -17,12 +17,15 @@ def target_path():
 
 
 def main():
+    line = " ".join(EXCUSE.split())
+    if not 1 <= len(line) <= 160:
+        raise ValueError("excuse must fit the one-line limit")
     destination = target_path()
     try:
         destination.parent.mkdir(parents=True, exist_ok=True)
     except OSError:
         pass
-    destination.write_text(EXCUSE + "\n", encoding="utf-8")
+    destination.write_text(line + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
